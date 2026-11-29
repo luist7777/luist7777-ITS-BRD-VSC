@@ -13,17 +13,18 @@
 package Programs.PrimzahlSiebASM.Src;
 
 public class SiebEntwurf {
-    private byte[] sieb = new byte[1001];
-    private short[] primzahlen = new short[200];
+    private int max 1000;
+    private byte[] sieb = new byte[max + 1];
+    private short[] primzahlen = new short[max / 4];
 
     public void sieben() {
-        for (int i = 2; i <= 1000; i++) {
+        for (int i = 2; i <= max; i++) {
             sieb[i] = 1;
         }
 
-        for (int i = 2; i <= 31; i++) {
+        for (int i = 2; i * i <= max; i++) {
             if (sieb[i] == 1) {
-                for (int j = i * i; j <= 1000; j += i) {
+                for (int j = i * i; j <= max; j += i) {
                     sieb[j] = 0;
                 }
             }
@@ -33,7 +34,7 @@ public class SiebEntwurf {
     public int abspeichern() {
         int k = 0;
 
-        for (int i = 2; i <= 1000; i++) {
+        for (int i = 2; i <= max; i++) {
             if (sieb[i] == 1) {
                 primzahlen[k] = (short) i;
                 k++;
@@ -78,3 +79,10 @@ Methode 2: "abspeichern"
 	  in "primzahlen" einfügen und k inkrementieren (Pro Element
       2 Bytes weitergehen, weil es ein short Array ist)
 	- Am ende den Wert von k zurückgeben
+
+# 4. Vergleichs- und Sprungbefehle #
+
+- CMP (Compare): Vergleich zweier Werte
+- BGT (Branch Greater Than): Schleifenabbruch bei überschreiten der Grenze
+- BNE (Branch Not Equal): Sprung bei ungleichheit
+- B (Branch): Unbedingter Rücksprung an Schleifenanfang
